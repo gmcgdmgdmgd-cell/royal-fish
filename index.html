@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مهرجان السمكة الملكية | النسخة الأسطورية 👑🐟</title>
+    <style>
+        /* ==========================================================================
+           1. المتغيرات والألوان الملكية (Royal Reef Theme)
+           ========================================================================== */
+        :root {
+            --bg-void: #01080a;
+            --bg-deep: #031519;
+            --bg-ocean: #062b31;
+            --bg-mid: #0b444c;
+            --bg-light: #12616a;
+            --accent: #4dd0e1;
+            --accent-bright: #90f5ff;
+            --teal: #26a69a;
+            --gold: #ffd54f;
+            --gold-deep: #ffb300;
+            --coral-pink: #ff6b8b;
+            --coral-orange: #ff8f5c;
+            --coral-purple: #b388ff;
+            --text-main: #e6fbff;
+            --text-sub: #b0e5ec;
+            --text-muted: #7abec6;
+            --glass-bg: rgba(3, 22, 26, 0.72);
+            --glass-border: rgba(77, 208, 225, 0.32);
+            --gold-border: rgba(255, 213, 79, 0.42);
+            --shadow-royal: 0 22px 55px rgba(0, 0, 0, 0.65);
+            --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        /* ==========================================================================
+           2. إعادة الضبط والخلفية المضيئة
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background:
+                radial-gradient(circle at 18% 8%, rgba(144, 245, 255, 0.2), transparent 38%),
+                radial-gradient(circle at 82% 88%, rgba(255, 107, 139, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 45%, rgba(255, 213, 79, 0.06), transparent 55%),
+                linear-gradient(172deg, var(--bg-void) 0%, var(--bg-deep) 28%, var(--bg-ocean) 62%, var(--bg-mid) 88%, var(--bg-light) 100%);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 14px 112px;
+            position: relative;
+        }
+
+        /* خيوط ضوء المحيط + الجزيئات المتلألئة */
+        .bg-ocean-fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .light-ray {
+            position: absolute;
+            top: -120px;
+            width: 210px;
+            height: 135vh;
+            background: linear-gradient(
+                180deg,
+                rgba(144, 245, 255, 0.13) 0%,
+                rgba(77, 208, 225, 0.04) 55%,
+                transparent 100%
+            );
+            transform-origin: top center;
+            animation: raySway 10s ease-in-out infinite alternate;
+            filter: blur(10px);
+        }
+
+        .light-ray:nth-child(1) { right: 5%; transform: rotate(-18deg); }
+        .light-ray:nth-child(2) { right: 40%; width: 260px; transform: rotate(-8deg); animation-delay: -3.5s; }
+        .light-ray:nth-child(3) { left: 8%; width: 170px; transform: rotate(12deg); animation-delay: -6s; }
+
+        @keyframes raySway {
+            0% { opacity: 0.4; transform: rotate(-15deg) translateX(0); }
+            100% { opacity: 0.9; transform: rotate(-5deg) translateX(28px); }
+        }
+
+        .bg-bubble {
+            position: absolute;
+            bottom: -40px;
+            border-radius: 50%;
+            border: 1px solid rgba(178, 235, 242, 0.35);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), rgba(77, 208, 225, 0.04));
+            animation: riseUp linear infinite;
+        }
+
+        .bg-sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--gold);
+            animation: twinkle 3.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) translateX(0) scale(0.75); opacity: 0; }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(-116vh) translateX(26px) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.15; transform: scale(0.7); }
+            100% { opacity: 0.95; transform: scale(1.4); }
+        }
+
+        /* ==========================================================================
+           3. شاشة الدخول الملكية (Splash Gate)
+           ========================================================================== */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(77, 208, 225, 0.22), transparent 55%),
+                linear-gradient(170deg, #01080a 0%, #041d22 50%, #083339 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        .splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-crown {
+            font-size: 4.2rem;
+            filter: drop-shadow(0 0 22px rgba(255, 213, 79, 0.65));
+            animation: floatSlow 2.6s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        .splash-title {
+            font-size: 1.9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--accent-bright), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .splash-sub {
+            color: var(--text-sub);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            max-width: 340px;
+            margin-bottom: 24px;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        /* ==========================================================================
+           4. الهيدر والزخارف الملكية
+           ========================================================================== */
+        .top-bar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            padding: 8px 4px 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, rgba(77, 208, 225, 0.16), rgba(255, 213, 79, 0.16));
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            padding: 5px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            box-shadow: 0 0 22px rgba(255, 213, 79, 0.16);
+        }
+
+        .top-bar h1 {
+            font-size: 1.78rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-bright) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 18px rgba(77, 208, 225, 0.25);
+            line-height: 1.3;
+        }
+
+        .tiny-note {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           5. البطاقات والصفحات (Royal Glass Cards)
+           ========================================================================== */
+        .page {
+            position: relative;
+            z-index: 2;
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 24px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-royal), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            animation: pageReveal 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--accent-bright), transparent);
+            opacity: 0.85;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageReveal {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .page-title {
+            color: var(--accent-bright);
+            font-size: 1.38rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-sub);
+            font-size: 0.94rem;
+            line-height: 1.72;
+            margin-bottom: 16px;
+        }
+
+        .ornament {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            margin: 12px 0;
+            opacity: 0.7;
+        }
+
+        /* ==========================================================================
+           6. الصفحة الرئيسية
+           ========================================================================== */
+        .fish-stage {
+            position: relative;
+            width: 244px;
+            height: 244px;
+            margin: 12px auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fish-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 213, 79, 0.55);
+            animation: spinSlow 20s linear infinite;
+        }
+
+        .fish-ring-2 {
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(77, 208, 225, 0.45);
+            animation: spinReverse 13s linear infinite;
+        }
+
+        .fish-glow {
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(77, 208, 225, 0.35), transparent 70%);
+            filter: blur(14px);
+            animation: pulseGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes pulseGlow { from { opacity: 0.45; } to { opacity: 0.95; } }
+
+        .fish-frame {
+            position: relative;
+            width: 198px;
+            height: 198px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 32px rgba(77, 208, 225, 0.55), 0 0 18px rgba(255, 213, 79, 0.35);
+            overflow: hidden;
+            background: #061c1e;
+            animation: fishFloat 3.4s ease-in-out infinite;
+        }
+
+        .fish-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes fishFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(1.5deg); }
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0 18px;
+        }
+
+        .stat-pill {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.25));
+            border: 1px solid rgba(255, 213, 79, 0.25);
+            border-radius: 16px;
+            padding: 11px 6px;
+        }
+
+        .stat-pill .num {
+            display: block;
+            color: var(--gold);
+            font-size: 1.08rem;
+            font-weight: 900;
+            margin-bottom: 2px;
+        }
+
+        .stat-pill .lbl {
+            color: var(--text-muted);
+            font-size: 0.74rem;
+        }
+
+        /* ==========================================================================
+           7. الأزرار الملكية
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--teal), var(--accent-bright));
+            color: #021114;
+            border: none;
+            padding: 13px 26px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            border-radius: 999px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 8px 24px rgba(77, 208, 225, 0.38);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            margin-top: 8px;
+            font-family: inherit;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-deep), #fff0a6);
+            color: #211500;
+            box-shadow: 0 8px 24px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-coral {
+            background: linear-gradient(135deg, var(--coral-pink), var(--coral-orange));
+            color: #1f060a;
+            box-shadow: 0 8px 24px rgba(255, 107, 129, 0.36);
+        }
+
+        .btn-outline {
+            background: rgba(77, 208, 225, 0.08);
+            border: 1.5px solid var(--accent);
+            color: var(--accent-bright);
+            box-shadow: none;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 9px 15px;
+            font-size: 0.84rem;
+            width: auto;
+            max-width: none;
+            margin-top: 0;
+        }
+
+        .msg-box {
+            margin-top: 14px;
+            padding: 13px 14px;
+            border-radius: 14px;
+            background: rgba(255, 213, 79, 0.12);
+            border: 1px dashed rgba(255, 213, 79, 0.75);
+            color: #ffe8a3;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            display: none;
+            animation: pageReveal 0.3s ease;
+        }
+
+        .msg-box.show { display: block; }
+
+        /* ==========================================================================
+           8. بطاقة الهوية الملكية
+           ========================================================================== */
+        .vip-card {
+            background: linear-gradient(145deg, rgba(11, 58, 65, 0.88), rgba(3, 18, 21, 0.96));
+            border: 1.5px solid var(--gold-border);
+            border-radius: 22px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+            text-align: right;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 213, 79, 0.25);
+        }
+
+        .vip-tag {
+            background: linear-gradient(135deg, var(--gold-deep), #fff0a6);
+            color: #211500;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(77, 208, 225, 0.16);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-label { color: var(--text-muted); font-size: 0.86rem; }
+        .info-value { color: var(--text-main); font-weight: 800; font-size: 0.9rem; }
+
+        .trait-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .trait-chip {
+            background: rgba(77, 208, 225, 0.12);
+            border: 1px solid rgba(77, 208, 225, 0.35);
+            color: var(--accent-bright);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           9. غرفة الاحتفال
+           ========================================================================== */
+        .cake-stage {
+            background: radial-gradient(circle, rgba(255, 213, 79, 0.18), transparent 68%);
+            padding: 18px 10px;
+            border-radius: 22px;
+            margin: 10px 0 14px;
+        }
+
+        .cake-emoji {
+            font-size: 5.2rem;
+            line-height: 1.1;
+            display: inline-block;
+            filter: drop-shadow(0 0 22px rgba(255, 213, 79, 0.5));
+            transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+            cursor: pointer;
+        }
+
+        .candle-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .candle-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 213, 79, 0.4);
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-size: 1.45rem;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.3s;
+        }
+
+        .candle-btn.blown { opacity: 0.35; transform: scale(0.88); }
+
+        .wishes-box {
+            margin-top: 14px;
+            text-align: right;
+            background: rgba(0, 0, 0, 0.28);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid rgba(77, 208, 225, 0.2);
+        }
+
+        .wishes-box h3 { font-size: 0.94rem; color: var(--gold); margin-bottom: 8px; }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 11px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            border-right: 3px solid var(--coral-pink);
+        }
+
+        /* ==========================================================================
+           10. لعبة الشعب المرجانية
+           ========================================================================== */
+        .game-header-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .score-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(77, 208, 225, 0.28);
+            border-radius: 12px;
+            padding: 7px 4px;
+        }
+
+        .score-box .s-label { display: block; font-size: 0.7rem; color: var(--text-muted); }
+        .score-box .s-val { font-size: 1.15rem; font-weight: 900; color: var(--accent-bright); }
+        .score-box.gold .s-val { color: var(--gold); }
+
+        .game-controls-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .diff-group {
+            display: flex;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px;
+            border-radius: 999px;
+            border: 1px solid rgba(77, 208, 225, 0.22);
+        }
+
+        .diff-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .diff-btn.active { background: var(--accent); color: #031518; }
+
+        .sound-toggle {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(77, 208, 225, 0.3);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 30px rgba(77, 208, 225, 0.35), 0 14px 32px rgba(0, 0, 0, 0.7);
+            background: #041d21;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #gameCanvas { display: block; width: 100%; height: auto; cursor: pointer; }
+
+        .game-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(2, 16, 19, 0.8), rgba(4, 24, 28, 0.92));
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .game-overlay.hidden { display: none; }
+        .game-overlay h3 { color: var(--accent-bright); font-size: 1.45rem; margin-bottom: 6px; }
+        .game-overlay p { color: var(--text-sub); font-size: 0.88rem; line-height: 1.55; margin-bottom: 12px; }
+
+        .medal-badge {
+            display: inline-block;
+            background: rgba(255, 213, 79, 0.16);
+            border: 1px solid rgba(255, 213, 79, 0.65);
+            color: #ffe082;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .powerup-legend {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .powerup-legend span {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ach-strip {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            text-align: right;
+        }
+
+        .ach-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(77, 208, 225, 0.15);
+            border-radius: 10px;
+            padding: 7px 9px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            opacity: 0.55;
+            transition: all 0.3s ease;
+        }
+
+        .ach-card.unlocked {
+            opacity: 1;
+            border-color: rgba(255, 213, 79, 0.6);
+            background: rgba(255, 213, 79, 0.12);
+            color: #ffe082;
+        }
+
+        /* ==========================================================================
+           11. صفحة الإهداء المستطيلة + قبعة بنفسجية
+           ========================================================================== */
+        .sender-title {
+            font-size: 1.32rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--accent-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .rect-card-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 36px auto 14px;
+        }
+
+        .rect-card-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 22px rgba(124, 77, 255, 0.25);
+        }
+
+        .purple-hat {
+            position: absolute;
+            top: -42px;
+            right: -14px;
+            width: 78px;
+            height: 78px;
+            transform: rotate(20deg);
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+            z-index: 10;
+            pointer-events: none;
+            animation: hatBob 3s ease-in-out infinite;
+        }
+
+        @keyframes hatBob {
+            0%, 100% { transform: rotate(20deg) translateY(0); }
+            50% { transform: rotate(24deg) translateY(-5px); }
+        }
+
+        .gift-note {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(179, 136, 255, 0.35);
+            border-radius: 14px;
+            padding: 13px;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        /* ==========================================================================
+           12. شريط التنقل السفلي الفخم
+           ========================================================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96%;
+            max-width: 492px;
+            background: rgba(3, 18, 21, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--gold-border);
+            border-radius: 26px;
+            display: flex;
+            justify-content: space-around;
+            padding: 7px 5px;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.78);
+            z-index: 999;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 7px 6px;
+            border-radius: 17px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex: 1;
+            font-family: inherit;
+        }
+
+        .nav-btn .icon { font-size: 1.32rem; line-height: 1; }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(77, 208, 225, 0.22), rgba(255, 213, 79, 0.14));
+            color: var(--gold);
+            font-weight: 900;
+            box-shadow: inset 0 0 14px rgba(255, 213, 79, 0.14);
+        }
+
+        @media (max-width: 380px) {
+            .top-bar h1 { font-size: 1.5rem; }
+            .page { padding: 18px 13px; }
+            .fish-stage { width: 206px; height: 206px; }
+            .fish-frame { width: 174px; height: 174px; }
+            .nav-btn { font-size: 0.65rem; padding: 6px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الدخول الملكية -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-crown">👑</div>
+        <div class="splash-title">مهرجان السمكة الملكية</div>
+        <p class="splash-sub">
+            أهلاً بكِ في أضخم احتفال بحري لعيد ميلاد أفخم سمكة بيتا تركوازية!<br>
+            (الراعيه الكويحة مجرد ضيفة شرف 😌)
+        </p>
+        <button class="btn btn-gold" onclick="enterFestival()" style="max-width: 220px;">ادخلي المهرجان ✨</button>
+    </div>
+
+    <!-- تأثيرات المحيط -->
+    <div class="bg-ocean-fx" id="oceanBg">
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+        <div class="light-ray"></div>
+    </div>
+
+    <!-- الهيدر -->
+    <header class="top-bar">
+        <div class="badge">✨ إهداء خاص للسمكة الملكية فقط 🐟</div>
+        <h1>كل عام وأنتِ بخير يا بطلة!</h1>
+        <p class="tiny-note">مهرجان الشعب المرجانية الرسمي لعيد ميلاد أفخم سمكة بيتا 👑</p>
+    </header>
+
+    <!-- الصفحة 1: الرئيسية -->
+    <section id="home" class="page active">
+        <p class="subtitle">
+            هذا الموقع كله مصمم عشانك يا أفخم سمكة باللون التركوازي..
+            أما راعيتك الكويحة فمالها دخل أبد، مجرد ضيفة شرف 😌
+        </p>
+
+        <div class="fish-stage">
+            <div class="fish-glow"></div>
+            <div class="fish-ring"></div>
+            <div class="fish-ring-2"></div>
+            <div class="fish-frame">
+                <img src="images/fish.jpg" alt="صورة السمكة" onerror="this.src='images/fish.png'; this.onerror=null;">
+            </div>
+        </div>
+
+        <div class="ornament">✦ ❖ ✦</div>
+
+        <div class="hero-stats">
+            <div class="stat-pill"><span class="num">100%</span><span class="lbl">فخامة ملكية</span></div>
+            <div class="stat-pill"><span class="num">VIP</span><span class="lbl">تصنيف السمكة</span></div>
+            <div class="stat-pill"><span class="num">∞</span><span class="lbl">أكل مجاني</span></div>
+        </div>
+
+        <p class="subtitle">اليوم يومك! سباحة ممتعة وموية صافية طول العمر 🫧</p>
+
+        <button class="btn" onclick="throwBubbles()">ارمي أكل واحتفلي 🫧🎉</button>
+        <div class="btn-row">
+            <button class="btn btn-coral btn-small" onclick="openPage('game', document.querySelectorAll('.nav-btn')[3])">العبي تحدي الشعب المرجانية 🎮</button>
+            <button class="btn btn-outline btn-small" onclick="openPage('gift', document.querySelectorAll('.nav-btn')[4])">شوفي الإهداء 🎁</button>
+        </div>
+
+        <div id="feed-msg" class="msg-box">
+            بق بق بق! (ترجمة رسمية: يمي يمي، كثروا الأكل اليوم ولا أحد يقرب من حوضي!) 😋
+        </div>
+    </section>
+
+    <!-- الصفحة 2: الهوية -->
+    <section id="profile" class="page">
+        <h2 class="page-title">بطاقة هوية VIP 👑</h2>
+        <p class="subtitle">البيانات الرسمية المعتمدة من مملكة الشعب المرجانية</p>
+
+        <div class="vip-card">
+            <div class="vip-header">
+                <div>
+                    <div style="font-weight: 900; color: #ffe082; font-size: 1.08rem;">السمكة الملكية</div>
+                    <div style="font-size: 0.76rem; color: #80cbc4;">رقم التسجيل: BETTA-2026-VIP</div>
+                </div>
+                <span class="vip-tag">معتمد ★</span>
+            </div>
+
+            <div class="info-card"><span class="info-label">الفصيلة</span><span class="info-value">سمكة بيتا ملكية (Betta)</span></div>
+            <div class="info-card"><span class="info-label">اللون الرسمي</span><span class="info-value">تركوازي فخم مع أسود ملكي</span></div>
+            <div class="info-card"><span class="info-label">المزاج اليومي</span><span class="info-value">رايقة بس تطلب أكل باستمرار</span></div>
+            <div class="info-card"><span class="info-label">الهواية المفضلة</span><span class="info-value">السباحة بين الشعب المرجانية</span></div>
+            <div class="info-card"><span class="info-label">الراعية الرسمية</span><span class="info-value">وحدة كويحة تحبها</span></div>
+            <div class="info-card"><span class="info-label">المناسبة</span><span class="info-value">عيد ميلادها الأسطوري 🎂</span></div>
+        </div>
+
+        <div class="trait-list">
+            <span class="trait-chip">💎 نادرة</span>
+            <span class="trait-chip">🫧 تحب الفقاعات</span>
+            <span class="trait-chip">👑 زعيمة الحوض</span>
+            <span class="trait-chip">🍤 عاشقة للروبيان</span>
+            <span class="trait-chip">⚡ سريعة المناورة</span>
+        </div>
+
+        <button class="btn" onclick="openPage('party', document.querySelectorAll('.nav-btn')[2])" style="margin-top: 16px;">روحي لغرفة الاحتفال ⬅️</button>
+    </section>
+
+    <!-- الصفحة 3: الاحتفال -->
+    <section id="party" class="page">
+        <h2 class="page-title">غرفة الاحتفال 🎉</h2>
+        <p class="subtitle">اضغطي على الشموع وحدة وحدة لين تنطفي كلها، وبعدها فجّري الاحتفال!</p>
+
+        <div class="cake-stage">
+            <div class="cake-emoji" id="cake" onclick="blowCandle()">🎂</div>
+            <div class="candle-row">
+                <button class="candle-btn" onclick="toggleCandle(this)">🕯️</button>
+                <button class="candle-btn" onclick="toggleCandle(this)">🕯️</button>
+                <button class="candle-btn" onclick="toggleCandle(this)">🕯️</button>
+                <button class="candle-btn" onclick="toggleCandle(this)">🕯️</button>
+            </div>
+        </div>
+
+        <button class="btn btn-gold" onclick="blowCandle()">طفي كل الشموع وابدئي الحفلة! 🎈</button>
+        <div id="party-msg" class="msg-box">
+            🎊 كل عام وأنتِ بألف خير يا أحلى سمكة بالدنيا! عسى حوضك دايم صافي ومليان أكل! 🎊
+        </div>
+
+        <div class="wishes-box">
+            <h3>📜 أمنيات عيد الميلاد للسمكة:</h3>
+            <div class="wish-item">1. حوض أكبر بمرتين عشان تاخذ راحتها في السباحة.</div>
+            <div class="wish-item">2. وجبات روبيان فاخرة في موعدها بدون تأخير.</div>
+            <div class="wish-item">3. إضاءة نيون تركوازية تبرز جمال زعانفها الملكية.</div>
+            <div class="wish-item">4. حياة سعيدة بعيداً عن أي إزعاج.</div>
+        </div>
+    </section>
+
+    <!-- الصفحة 4: لعبة الشعب المرجانية -->
+    <section id="game" class="page">
+        <h2 class="page-title">تحدي الشعب المرجانية 🪸🐟</h2>
+
+        <div class="game-header-bar">
+            <div class="score-box"><span class="s-label">النقاط</span><span class="s-val" id="scoreVal">0</span></div>
+            <div class="score-box gold"><span class="s-label">أعلى رقم</span><span class="s-val" id="bestVal">0</span></div>
+            <div class="score-box"><span class="s-label">اللآلئ</span><span class="s-val" id="pearlVal">0</span></div>
+        </div>
+
+        <div class="game-controls-strip">
+            <div class="diff-group">
+                <button class="diff-btn" data-diff="easy" onclick="setDifficulty('easy', this)">سهل</button>
+                <button class="diff-btn active" data-diff="normal" onclick="setDifficulty('normal', this)">عادي</button>
+                <button class="diff-btn" data-diff="hard" onclick="setDifficulty('hard', this)">صعب</button>
+            </div>
+            <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊 الصوت: شغال</button>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="340" height="470"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+                <div class="medal-badge" id="medalBadge">جاهزة للمغامرة 🪸</div>
+                <h3 id="overlayTitle">مغامرة الشعب المرجانية</h3>
+                <p id="overlayDesc">
+                    اضغطي على الشاشة عشان تسبح السمكة لفوق وتتجاوز الشعب المرجانية الملونة!<br>
+                    اجمعي اللآلئ وخذي فقاعة الدرع عشان تحميك من ضربة وحدة!
+                </p>
+                <button class="btn btn-gold" onclick="startGame()" style="max-width: 195px;">ابدئي السباحة ▶️</button>
+            </div>
+        </div>
+
+        <div class="powerup-legend">
+            <span>🪸 شعب مرجانية متحركة</span>
+            <span>🦪 لؤلؤة (+2 نقطة)</span>
+            <span>🫧 درع حماية</span>
+        </div>
+
+        <div class="ach-strip">
+            <div class="ach-card" id="ach-5">🥉 مبتدئة البحر (5 نقاط)</div>
+            <div class="ach-card" id="ach-15">🥈 سبّاحة محترفة (15 نقطة)</div>
+            <div class="ach-card" id="ach-30">🥇 ملكة المرجان (30 نقطة)</div>
+            <div class="ach-card" id="ach-pearl">🦪 صيادة اللآلئ (3 لآلئ)</div>
+        </div>
+    </section>
+
+    <!-- الصفحة 5: صفحة الإهداء -->
+    <section id="gift" class="page">
+        <p class="sender-title">الهدية مقدمة من شاهي حليب ☕✨</p>
+        <p class="subtitle" style="margin-bottom: 8px;">صاحب المبادرة الفخمة لعيد ميلاد السمكة</p>
+
+        <div class="rect-card-wrapper">
+            <svg class="purple-hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 17,85 83,85" fill="#7c4dff" stroke="#512da8" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M40,33 L63,43" stroke="#ffeb3b" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M30,57 L72,72" stroke="#40c4ff" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="53" cy="27" r="3.2" fill="#ff4081"/>
+                <circle cx="38" cy="75" r="4.2" fill="#ffeb3b"/>
+                <circle cx="62" cy="79" r="3.6" fill="#ff4081"/>
+                <ellipse cx="50" cy="85" rx="34" ry="7.5" fill="#651fff"/>
+                <circle cx="50" cy="11" r="8.5" fill="#ffd740" stroke="#ffb300" stroke-width="1.5"/>
+            </svg>
+            <img src="images/me.jpg" alt="شاهي حليب" onerror="this.src='images/me.png'; this.onerror=null;">
+        </div>
+
+        <div class="gift-note">
+            تم تجهيز هذا الموقع بالكامل ليكون هدية عيد ميلاد للسمكة الملكية فقط،
+            مع لعبة الشعب المرجانية المطوّرة خصيصاً للمناسبة! 🐟🎂
+        </div>
+    </section>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="openPage('home', this)"><span class="icon">🏠</span><span>الرئيسية</span></button>
+        <button class="nav-btn" onclick="openPage('profile', this)"><span class="icon">🪪</span><span>الهوية</span></button>
+        <button class="nav-btn" onclick="openPage('party', this)"><span class="icon">🎂</span><span>الاحتفال</span></button>
+        <button class="nav-btn" onclick="openPage('game', this)"><span class="icon">🎮</span><span>اللعبة</span></button>
+        <button class="nav-btn" onclick="openPage('gift', this)"><span class="icon">🎁</span><span>الإهداء</span></button>
+    </nav>
+
+    <script>
+        /* تهيئة خلفية الفقاعات والنجوم */
+        (function initOceanFX() {
+            const bg = document.getElementById('oceanBg');
+            if (!bg) return;
+            for (let i = 0; i < 24; i++) {
+                const b = document.createElement('div');
+                b.className = 'bg-bubble';
+                const size = Math.random() * 14 + 5;
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDuration = (Math.random() * 10 + 9) + 's';
+                b.style.animationDelay = (-Math.random() * 12) + 's';
+                bg.appendChild(b);
+            }
+            for (let i = 0; i < 18; i++) {
+                const s = document.createElement('div');
+                s.className = 'bg-sparkle';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.animationDelay = (-Math.random() * 4) + 's';
+                bg.appendChild(s);
+            }
+        })();
+
+        function enterFestival() {
+            ensureAudio();
+            playSfx('levelup');
+            document.getElementById('splash').classList.add('hide');
+            spawnEmojis(['🫧', '✨', '👑', '🐟', '🎉'], 20);
+        }
+
+        function openPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (pageId !== 'game' && gameState.running) {
+                gameState.running = false;
+                if (gameState.animId) cancelAnimationFrame(gameState.animId);
+                showOverlay('اللعبة متوقفة ⏸️', 'ارجعي اضغطي عشان تكملين المغامرة!', 'إعادة اللعب');
+            }
+        }
+
+        function throwBubbles() {
+            document.getElementById('feed-msg').classList.add('show');
+            spawnEmojis(['🫧', '🐟', '✨', '🍤', '🪸'], 24);
+            playSfx('bubble');
+        }
+
+        function toggleCandle(btn) {
+            btn.classList.toggle('blown');
+            btn.textContent = btn.classList.contains('blown') ? '💨' : '🕯️';
+            playSfx('pop');
+            if ([...document.querySelectorAll('.candle-btn')].every(c => c.classList.contains('blown'))) blowCandle();
+        }
+
+        function blowCandle() {
+            const cake = document.getElementById('cake');
+            cake.innerText = '🍰';
+            cake.style.transform = 'scale(1.18)';
+            setTimeout(() => { cake.style.transform = 'scale(1)'; }, 400);
+            document.querySelectorAll('.candle-btn').forEach(c => { c.classList.add('blown'); c.textContent = '💨'; });
+            document.getElementById('party-msg').classList.add('show');
+            spawnEmojis(['🎉', '🎈', '🫧', '👑', '💙', '🪸', '✨'], 32);
+            playSfx('levelup');
+        }
+
+        function spawnEmojis(emojis, count) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.position = 'fixed';
+                el.style.left = (Math.random() * 94 + 3) + 'vw';
+                el.style.top = '102vh';
+                el.style.fontSize = (Math.random() * 18 + 18) + 'px';
+                el.style.transition = `top ${Math.random() * 1.4 + 1.4}s ease-out, opacity 2s ease-out`;
+                el.style.zIndex = '2500';
+                el.style.pointerEvents = 'none';
+                document.body.appendChild(el);
+                setTimeout(() => { el.style.top = '-12vh'; el.style.opacity = '0'; }, 40);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        /* الصوتيات */
+        const audioEngine = { ctx: null, enabled: true };
+        function ensureAudio() {
+            if (!audioEngine.enabled) return null;
+            if (!audioEngine.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                audioEngine.ctx = new AudioCtx();
+            }
+            if (audioEngine.ctx.state === 'suspended') audioEngine.ctx.resume().catch(() => {});
+            return audioEngine.ctx;
+        }
+
+        function toggleSound() {
+            audioEngine.enabled = !audioEngine.enabled;
+            document.getElementById('soundToggle').textContent = audioEngine.enabled ? '🔊 الصوت: شغال' : '🔇 الصوت: مكتوم';
+        }
+
+        function playSfx(type) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const playTone = (f1, f2, dur, wave, vol) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = wave || 'sine';
+                osc.frequency.setValueAtTime(f1, now);
+                if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
+                gain.gain.setValueAtTime(vol || 0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now); osc.stop(now + dur);
+            };
+            if (type === 'flap') playTone(260, 490, 0.11, 'sine', 0.07);
+            else if (type === 'score') playTone(580, 880, 0.14, 'triangle', 0.08);
+            else if (type === 'pearl') playTone(720, 1220, 0.18, 'sine', 0.09);
+            else if (type === 'shield') playTone(400, 780, 0.22, 'triangle', 0.09);
+            else if (type === 'shieldBreak') playTone(360, 120, 0.24, 'sawtooth', 0.08);
+            else if (type === 'hit') playTone(190, 55, 0.28, 'sawtooth', 0.11);
+            else if (type === 'bubble' || type === 'pop') playTone(320, 620, 0.09, 'sine', 0.06);
+            else if (type === 'levelup') playTone(523, 880, 0.28, 'triangle', 0.08);
+        }
+
+        /* لعبة الشعب المرجانية */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreValEl = document.getElementById('scoreVal');
+        const bestValEl = document.getElementById('bestVal');
+        const pearlValEl = document.getElementById('pearlVal');
+        const overlayEl = document.getElementById('gameOverlay');
+        const overlayTitleEl = document.getElementById('overlayTitle');
+        const overlayDescEl = document.getElementById('overlayDesc');
+        const medalBadgeEl = document.getElementById('medalBadge');
+
+        const DIFF_CONFIG = {
+            easy: { gravity: 0.34, jump: -6.4, speed: 2.0, gap: 158, spawnRate: 112, moveAmp: 0 },
+            normal: { gravity: 0.40, jump: -6.9, speed: 2.45, gap: 138, spawnRate: 96, moveAmp: 12 },
+            hard: { gravity: 0.46, jump: -7.3, speed: 2.95, gap: 122, spawnRate: 84, moveAmp: 22 }
+        };
+
+        const CORAL_PALETTES = [
+            { base: '#d84b6b', mid: '#ff6b8b', tip: '#ffb0c1', dark: '#8d243c', polyp: '#fff0f3' },
+            { base: '#d6602e', mid: '#ff8a50', tip: '#ffd0b0', dark: '#8a3410', polyp: '#fff3e0' },
+            { base: '#7c4dff', mid: '#a87dff', tip: '#e0cfff', dark: '#4a25a8', polyp: '#f3e5f5' },
+            { base: '#00897b', mid: '#26c6da', tip: '#a7ffeb', dark: '#004d40', polyp: '#e0f7fa' },
+            { base: '#d99100', mid: '#ffca28', tip: '#fff1a8', dark: '#8c5a00', polyp: '#fffde7' }
+        ];
+
+        const gameState = {
+            diff: 'normal', running: false, animId: null, frame: 0, score: 0, pearls: 0,
+            best: Number(localStorage.getItem('fishCoralBest') || 0),
+            totalPearls: Number(localStorage.getItem('fishCoralPearls') || 0),
+            shield: false, shakeTimer: 0, flashTimer: 0, fish: null, reefs: [], items: [],
+            particles: [], floatingTexts: [], bgFish: [], seaweeds: [], ambientBubbles: [], sandOffset: 0
+        };
+        bestValEl.textContent = gameState.best;
+
+        function setDifficulty(diff, btn) {
+            gameState.diff = diff;
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (!gameState.running) { resetWorld(); renderScene(); }
+        }
+
+        function initScenery() {
+            gameState.seaweeds = Array.from({ length: 11 }, (_, i) => ({
+                x: i * 36 + Math.random() * 14, height: 36 + Math.random() * 44,
+                phase: Math.random() * Math.PI * 2, color: i % 2 === 0 ? '#0d5e58' : '#147a70'
+            }));
+            gameState.bgFish = Array.from({ length: 6 }, (_, i) => ({
+                x: Math.random() * canvas.width, y: 45 + Math.random() * 290, size: 5 + Math.random() * 6,
+                speed: 0.35 + Math.random() * 0.55, phase: Math.random() * Math.PI * 2,
+                color: i % 2 === 0 ? 'rgba(77,208,225,0.22)' : 'rgba(255,138,101,0.18)'
+            }));
+            gameState.ambientBubbles = Array.from({ length: 18 }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                r: 1.8 + Math.random() * 4.2, speed: 0.4 + Math.random() * 1.1, drift: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function resetWorld() {
+            gameState.frame = 0; gameState.score = 0; gameState.pearls = 0;
+            gameState.shield = false; gameState.shakeTimer = 0; gameState.flashTimer = 0;
+            gameState.reefs = []; gameState.items = []; gameState.particles = []; gameState.floatingTexts = [];
+            gameState.fish = { x: 78, y: canvas.height / 2 - 20, vy: 0, r: 14, tailPhase: 0, tilt: 0 };
+            scoreValEl.textContent = '0'; pearlValEl.textContent = '0';
+            initScenery(); updateAchievementUI();
+        }
+
+        function showOverlay(title, desc, btnLabel) {
+            overlayTitleEl.textContent = title;
+            overlayDescEl.innerHTML = desc;
+            const btn = overlayEl.querySelector('button');
+            if (btn && btnLabel) btn.textContent = btnLabel + ' ▶️';
+            overlayEl.classList.remove('hidden');
+        }
+
+        function startGame() {
+            ensureAudio(); resetWorld(); overlayEl.classList.add('hidden');
+            gameState.running = true;
+            if (gameState.animId) cancelAnimationFrame(gameState.animId);
+            loop();
+        }
+
+        function triggerFlap() {
+            if (!gameState.running) return;
+            gameState.fish.vy = DIFF_CONFIG[gameState.diff].jump;
+            playSfx('flap');
+            spawnSplashParticles(gameState.fish.x - 14, gameState.fish.y + 4, '#90f5ff', 5);
+        }
+
+        canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerFlap(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.getElementById('game').classList.contains('active')) {
+                e.preventDefault();
+                if (!gameState.running) startGame(); else triggerFlap();
+            }
+        });
+
+        function spawnSplashParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                gameState.particles.push({
+                    x, y, vx: (Math.random() - 0.5) * 3.8 - 0.6, vy: (Math.random() - 0.5) * 3.8,
+                    r: 2 + Math.random() * 3.5, color, life: 1, decay: 0.025 + Math.random() * 0.02
+                });
+            }
+        }
+
+        function spawnFloatingText(text, x, y, color) {
+            gameState.floatingTexts.push({ text, x, y, vy: -1.1, life: 1, color: color || '#ffe082' });
+        }
+
+        function createReefPair() {
+            const cfg = DIFF_CONFIG[gameState.diff];
+            const usableHeight = canvas.height - 42;
+            const topHeight = 58 + Math.random() * Math.max(20, usableHeight - cfg.gap - 116);
+            const palette = CORAL_PALETTES[Math.floor(Math.random() * CORAL_PALETTES.length)];
+            const branchesTop = [], branchesBottom = [];
+            for (let i = 0; i < 4; i++) {
+                branchesTop.push({ offsetX: 8 + i * 13 + (Math.random() * 4 - 2), len: 14 + Math.random() * 18, rad: 6 + Math.random() * 3 });
+                branchesBottom.push({ offsetX: 8 + i * 13 + (Math.random() * 4 - 2), len: 14 + Math.random() * 18, rad: 6 + Math.random() * 3 });
+            }
+            const reef = {
+                x: canvas.width + 16, width: 56, baseTop: topHeight, top: topHeight, gap: cfg.gap,
+                palette, passed: false, movePhase: Math.random() * Math.PI * 2,
+                moveSpeed: 0.024 + Math.random() * 0.015, branchesTop, branchesBottom
+            };
+            gameState.reefs.push(reef);
+            const roll = Math.random();
+            if (roll < 0.45) gameState.items.push({ type: 'pearl', x: reef.x + 28, y: reef.top + reef.gap / 2 + (Math.random() * 24 - 12), r: 10, phase: Math.random() * Math.PI * 2, collected: false });
+            else if (roll > 0.82 && !gameState.shield) gameState.items.push({ type: 'shield', x: reef.x + 28, y: reef.top + reef.gap / 2, r: 12, phase: Math.random() * Math.PI * 2, collected: false });
+        }
+
+        function updateAchievements() {
+            if (gameState.score >= 5) localStorage.setItem('ach_fish_5', '1');
+            if (gameState.score >= 15) localStorage.setItem('ach_fish_15', '1');
+            if (gameState.score >= 30) localStorage.setItem('ach_fish_30', '1');
+            if (gameState.totalPearls >= 3) localStorage.setItem('ach_fish_pearl', '1');
+            updateAchievementUI();
+        }
+
+        function updateAchievementUI() {
+            [['ach-5','ach_fish_5'], ['ach-15','ach_fish_15'], ['ach-30','ach_fish_30'], ['ach-pearl','ach_fish_pearl']].forEach(([id, k]) => {
+                const el = document.getElementById(id);
+                if (el && localStorage.getItem(k) === '1') el.classList.add('unlocked');
+            });
+        }
+
+        function handleGameOver() {
+            gameState.running = false; gameState.shakeTimer = 14; gameState.flashTimer = 10;
+            playSfx('hit');
+            if (gameState.score > gameState.best) {
+                gameState.best = gameState.score;
+                localStorage.setItem('fishCoralBest', String(gameState.best));
+                bestValEl.textContent = String(gameState.best);
+            }
+            updateAchievements();
+            medalBadgeEl.textContent = gameState.score >= 30 ? '👑 ملكة الشعب المرجانية' : gameState.score >= 15 ? '🥇 ميدالية ذهبية فخمة' : gameState.score >= 8 ? '🥈 ميدالية فضية رائعة' : gameState.score >= 3 ? '🥉 بداية قوية يا بطلة' : '🪸 حاولي مرة ثانية!';
+            showOverlay('اصطدمت بالشعب المرجانية! 🪸', `النتيجة: <strong>${gameState.score}</strong> نقطة | اللآلئ: <strong>${gameState.pearls}</strong><br>أعلى رقم مسجل: <strong>${gameState.best}</strong>`, 'إعادة اللعب');
+        }
+
+        function updateWorld() {
+            const cfg = DIFF_CONFIG[gameState.diff];
+            const floorY = canvas.height - 42;
+            const fish = gameState.fish;
+            gameState.frame++;
+            gameState.sandOffset = (gameState.sandOffset + cfg.speed) % 40;
+
+            gameState.bgFish.forEach(bf => { bf.x -= bf.speed; bf.phase += 0.05; if (bf.x < -30) { bf.x = canvas.width + 25; bf.y = 40 + Math.random() * 290; } });
+            gameState.ambientBubbles.forEach(ab => { ab.y -= ab.speed; ab.drift += 0.04; ab.x += Math.sin(ab.drift) * 0.25; if (ab.y < -10) { ab.y = floorY + 5; ab.x = Math.random() * canvas.width; } });
+
+            fish.vy += cfg.gravity; fish.y += fish.vy; fish.tailPhase += 0.25;
+            fish.tilt = Math.min(Math.max(fish.vy * 0.065, -0.52), 0.72);
+
+            if (gameState.frame % cfg.spawnRate === 0) createReefPair();
+
+            for (let i = gameState.reefs.length - 1; i >= 0; i--) {
+                const r = gameState.reefs[i];
+                r.x -= cfg.speed;
+                if (cfg.moveAmp > 0) {
+                    r.movePhase += r.moveSpeed;
+                    r.top = Math.min(Math.max(r.baseTop + Math.sin(r.movePhase) * cfg.moveAmp, 48), floorY - r.gap - 48);
+                }
+                if (!r.passed && r.x + r.width < fish.x - 4) {
+                    r.passed = true; gameState.score++; scoreValEl.textContent = String(gameState.score);
+                    playSfx('score'); spawnFloatingText('+1', fish.x + 12, fish.y - 22, '#90f5ff'); updateAchievements();
+                }
+                const hitX = fish.x + fish.r - 3 > r.x + 4 && fish.x - fish.r + 3 < r.x + r.width - 4;
+                if (hitX && (fish.y - fish.r + 3 < r.top || fish.y + fish.r - 3 > r.top + r.gap)) {
+                    if (gameState.shield) {
+                        gameState.shield = false; playSfx('shieldBreak');
+                        spawnSplashParticles(fish.x, fish.y, '#90f5ff', 16);
+                        spawnFloatingText('الدرع حماك! 🛡️', fish.x, fish.y - 24, '#90f5ff');
+                        r.passed = true; r.x = -r.width - 10;
+                    } else { spawnSplashParticles(fish.x, fish.y, r.palette.tip, 18); handleGameOver(); return; }
+                }
+                if (r.x + r.width < -20) gameState.reefs.splice(i, 1);
+            }
+
+            for (let i = gameState.items.length - 1; i >= 0; i--) {
+                const it = gameState.items[i];
+                it.x -= cfg.speed; it.phase += 0.08;
+                if (!it.collected && Math.hypot(fish.x - it.x, fish.y - (it.y + Math.sin(it.phase) * 5)) < fish.r + it.r + 4) {
+                    it.collected = true;
+                    if (it.type === 'pearl') {
+                        gameState.score += 2; gameState.pearls++; gameState.totalPearls++;
+                        localStorage.setItem('fishCoralPearls', String(gameState.totalPearls));
+                        scoreValEl.textContent = String(gameState.score); pearlValEl.textContent = String(gameState.pearls);
+                        playSfx('pearl'); spawnSplashParticles(it.x, it.y, '#fff59d', 12);
+                        spawnFloatingText('+2 لؤلؤة!', it.x, it.y - 10, '#ffe082'); updateAchievements();
+                    } else {
+                        gameState.shield = true; playSfx('shield');
+                        spawnSplashParticles(it.x, it.y, '#90f5ff', 14);
+                        spawnFloatingText('درع مفعّل! 🫧', it.x, it.y - 12, '#90f5ff');
+                    }
+                }
+                if (it.collected || it.x < -30) gameState.items.splice(i, 1);
+            }
+
+            for (let i = gameState.particles.length - 1; i >= 0; i--) {
+                const p = gameState.particles[i]; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+                if (p.life <= 0) gameState.particles.splice(i, 1);
+            }
+            for (let i = gameState.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = gameState.floatingTexts[i]; ft.y += ft.vy; ft.life -= 0.025;
+                if (ft.life <= 0) gameState.floatingTexts.splice(i, 1);
+            }
+
+            if (fish.y + fish.r > floorY || fish.y - fish.r < 0) {
+                if (gameState.shield && fish.y - fish.r < 0) { fish.y = fish.r + 2; fish.vy = 2; }
+                else { handleGameOver(); return; }
+            }
+        }
+
+        function drawCoralSegment(x, y, width, height, palette, isTop, branches) {
+            if (height <= 0) return;
+            ctx.save();
+            const grad = ctx.createLinearGradient(x, y, x + width, y);
+            grad.addColorStop(0, palette.dark); grad.addColorStop(0.35, palette.mid); grad.addColorStop(0.7, palette.base); grad.addColorStop(1, palette.dark);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            if (isTop) { ctx.moveTo(x, 0); ctx.lineTo(x + width, 0); ctx.lineTo(x + width, height - 16); ctx.quadraticCurveTo(x + width / 2, height + 10, x, height - 16); ctx.closePath(); }
+            else { ctx.moveTo(x, y + 16); ctx.quadraticCurveTo(x + width / 2, y - 10, x + width, y + 16); ctx.lineTo(x + width, y + height); ctx.lineTo(x, y + height); ctx.closePath(); }
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+            branches.forEach((br, i) => {
+                const bx = x + br.offsetX, by = isTop ? height - 12 : y + 12, tipY = isTop ? by + br.len : by - br.len;
+                ctx.strokeStyle = i % 2 === 0 ? palette.mid : palette.tip; ctx.lineWidth = br.rad; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + (i % 2 === 0 ? -5 : 5), (by + tipY) / 2, bx + (i % 2 === 0 ? -2 : 3), tipY); ctx.stroke();
+                ctx.fillStyle = palette.polyp; ctx.beginPath(); ctx.arc(bx + (i % 2 === 0 ? -2 : 3), tipY, br.rad * 0.35, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        function drawBettaFish() {
+            const fish = gameState.fish;
+            ctx.save(); ctx.translate(fish.x, fish.y); ctx.rotate(fish.tilt);
+            const wag = Math.sin(fish.tailPhase) * 4.5;
+            const tg = ctx.createLinearGradient(-32, -16, -6, 16);
+            tg.addColorStop(0, '#00897b'); tg.addColorStop(0.5, '#26c6da'); tg.addColorStop(1, '#90f5ff');
+            ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(-10, 0); ctx.quadraticCurveTo(-24, -18 + wag, -34, -12 + wag); ctx.quadraticCurveTo(-28, wag * 0.6, -34, 14 + wag); ctx.quadraticCurveTo(-22, 18 + wag, -10, 0); ctx.fill();
+            ctx.fillStyle = '#26a69a'; ctx.beginPath(); ctx.moveTo(-10, -7); ctx.quadraticCurveTo(-4, -22, 8, -11); ctx.lineTo(4, -5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#26c6da'; ctx.beginPath(); ctx.moveTo(-10, 7); ctx.quadraticCurveTo(-2, 23, 8, 10); ctx.lineTo(4, 5); ctx.closePath(); ctx.fill();
+            const bg = ctx.createLinearGradient(-16, 0, 18, 0);
+            bg.addColorStop(0, '#0f4c50'); bg.addColorStop(0.55, '#072a2e'); bg.addColorStop(1, '#041214');
+            ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(2, 0, 17, 10.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(144,245,255,0.6)'; ctx.lineWidth = 1.2;
+            for (let s = -6; s <= 4; s += 5) { ctx.beginPath(); ctx.arc(s, -1, 4.5, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke(); }
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(11, -2.5, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#041214'; ctx.beginPath(); ctx.arc(12.2, -2.5, 2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.moveTo(4, -10); ctx.lineTo(6, -18); ctx.lineTo(10, -13); ctx.lineTo(14, -18); ctx.lineTo(15, -9); ctx.closePath(); ctx.fill();
+            if (gameState.shield) { ctx.strokeStyle = '#90f5ff'; ctx.lineWidth = 2.5; ctx.fillStyle = 'rgba(144,245,255,0.16)'; ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+            ctx.restore();
+        }
+
+        function renderScene() {
+            ctx.save();
+            if (gameState.shakeTimer > 0) { ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8); gameState.shakeTimer--; }
+            const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bg.addColorStop(0, '#0a434a'); bg.addColorStop(0.55, '#062b30'); bg.addColorStop(1, '#03171a');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            gameState.bgFish.forEach(bf => { ctx.fillStyle = bf.color; ctx.beginPath(); ctx.ellipse(bf.x, bf.y + Math.sin(bf.phase) * 3, bf.size, bf.size * 0.55, 0, 0, Math.PI * 2); ctx.fill(); });
+            gameState.ambientBubbles.forEach(ab => { ctx.strokeStyle = 'rgba(178,235,242,0.32)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ab.x, ab.y, ab.r, 0, Math.PI * 2); ctx.stroke(); });
+
+            const floorY = canvas.height - 42;
+            gameState.reefs.forEach(r => {
+                drawCoralSegment(r.x, 0, r.width, r.top, r.palette, true, r.branchesTop);
+                drawCoralSegment(r.x, r.top + r.gap, r.width, floorY - (r.top + r.gap), r.palette, false, r.branchesBottom);
+            });
+
+            gameState.items.forEach(it => {
+                if (it.collected) return;
+                const y = it.y + Math.sin(it.phase) * 5;
+                if (it.type === 'pearl') {
+                    ctx.fillStyle = 'rgba(255,238,88,0.22)'; ctx.beginPath(); ctx.arc(it.x, y, 16, 0, Math.PI * 2); ctx.fill();
+                    const pg = ctx.createRadialGradient(it.x - 3, y - 3, 2, it.x, y, 10);
+                    pg.addColorStop(0, '#fff'); pg.addColorStop(0.6, '#ffe0b2'); pg.addColorStop(1, '#ffb74d');
+                    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(it.x, y, 9, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.strokeStyle = '#90f5ff'; ctx.lineWidth = 2.5; ctx.fillStyle = 'rgba(144,245,255,0.25)';
+                    ctx.beginPath(); ctx.arc(it.x, y, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.font = '13px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🛡️', it.x, y + 1);
+                }
+            });
+
+            gameState.seaweeds.forEach(sw => {
+                const sway = Math.sin(gameState.frame * 0.04 + sw.phase) * 8;
+                ctx.strokeStyle = sw.color; ctx.lineWidth = 6; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(sw.x, floorY + 8); ctx.quadraticCurveTo(sw.x + sway, floorY - sw.height * 0.5, sw.x + sway * 1.4, floorY - sw.height); ctx.stroke();
+            });
+            const sg = ctx.createLinearGradient(0, floorY, 0, canvas.height);
+            sg.addColorStop(0, '#c8a96e'); sg.addColorStop(0.4, '#a68449'); sg.addColorStop(1, '#6e5225');
+            ctx.fillStyle = sg; ctx.fillRect(0, floorY, canvas.width, 42);
+
+            drawBettaFish();
+
+            gameState.particles.forEach(p => { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); });
+            ctx.globalAlpha = 1;
+            ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center';
+            gameState.floatingTexts.forEach(ft => { ctx.globalAlpha = Math.max(0, ft.life); ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y); });
+            ctx.globalAlpha = 1;
+            if (gameState.flashTimer > 0) { ctx.fillStyle = 'rgba(255,107,129,0.25)'; ctx.fillRect(0, 0, canvas.width, canvas.height); gameState.flashTimer--; }
+            ctx.restore();
+        }
+
+        function loop() {
+            if (!gameState.running) return;
+            updateWorld(); renderScene();
+            if (gameState.running) gameState.animId = requestAnimationFrame(loop);
+        }
+
+        resetWorld(); renderScene();
+    </script>
+</body>
+</html>
